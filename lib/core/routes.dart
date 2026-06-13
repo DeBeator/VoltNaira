@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../features/dashboard/dashboard_screen.dart';
+import '../home_screen.dart';
 
 class AppRoutes {
   static Map<String, WidgetBuilder> getRoutes() {
     return {
-      '/': (context) => const DashboardScreen(),
+      '/': (context) => const HomeScreen(),
       '/marketplace': (context) => const PlaceholderScreen(title: 'Vetted Installer Marketplace'),
       '/premium': (context) => const PlaceholderScreen(title: 'Flutterwave Premium Desk'),
     };

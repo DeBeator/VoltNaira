@@ -16,11 +16,13 @@ class AppTheme {
     return ThemeData(
       brightness: Brightness.light,
       primaryColor: lightAccent,
-      scaffoldBackgroundColor: lightBackground1,
+      scaffoldBackgroundColor: Colors.white,
+      cardColor: const Color(0xFFF5F5F5),
       colorScheme: const ColorScheme.light(
         primary: lightAccent,
         secondary: lightAccent,
-        surface: lightBackground2,
+        surface: Colors.white,
+        onSurface: Color(0xFF0F0F11),
       ),
       textTheme: GoogleFonts.lexendTextTheme(ThemeData.light().textTheme),
     );
@@ -35,6 +37,7 @@ class AppTheme {
         primary: darkAccent,
         secondary: darkAccent,
         surface: darkBackground2,
+        onSurface: Colors.white,
       ),
       textTheme: GoogleFonts.lexendTextTheme(ThemeData.dark().textTheme),
     );

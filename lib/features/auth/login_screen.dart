@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({Key? key}) : super(key: key);
@@ -55,9 +56,19 @@ class LoginScreen extends StatelessWidget {
               SizedBox(
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () {
-                    // MOCK AUTH SUCCESS -> Route to Dashboard
-                    Navigator.pushReplacementNamed(context, '/dashboard');
+                  onPressed: () async {
+                    // MOCK AUTH SUCCESS
+                    final prefs = await SharedPreferences.getInstance();
+                    final themeSelected = prefs.getBool('theme_selected') ?? false;
+                    final isSetupComplete = prefs.getBool('hardware_setup_complete') ?? false;
+                    
+                    if (!themeSelected) {
+                      Navigator.pushReplacementNamed(context, '/theme-selection');
+                    } else if (isSetupComplete) {
+                      Navigator.pushReplacementNamed(context, '/dashboard');
+                    } else {
+                      Navigator.pushReplacementNamed(context, '/hardware-setup');
+                    }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.greenAccent.shade700,
@@ -82,9 +93,19 @@ class LoginScreen extends StatelessWidget {
               SizedBox(
                 height: 56,
                 child: OutlinedButton.icon(
-                  onPressed: () {
-                    // MOCK OAUTH SUCCESS -> Route to Dashboard
-                    Navigator.pushReplacementNamed(context, '/dashboard');
+                  onPressed: () async {
+                    // MOCK OAUTH SUCCESS
+                    final prefs = await SharedPreferences.getInstance();
+                    final themeSelected = prefs.getBool('theme_selected') ?? false;
+                    final isSetupComplete = prefs.getBool('hardware_setup_complete') ?? false;
+                    
+                    if (!themeSelected) {
+                      Navigator.pushReplacementNamed(context, '/theme-selection');
+                    } else if (isSetupComplete) {
+                      Navigator.pushReplacementNamed(context, '/dashboard');
+                    } else {
+                      Navigator.pushReplacementNamed(context, '/hardware-setup');
+                    }
                   },
                   icon: const Icon(Icons.g_mobiledata, size: 32, color: Colors.white),
                   label: const Text('Continue with Google', style: TextStyle(color: Colors.white, fontSize: 16)),
