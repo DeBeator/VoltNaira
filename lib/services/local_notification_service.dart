@@ -1,24 +1,76 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-class LocalNotificationService {
-  static final LocalNotificationService _instance = LocalNotificationService._internal();
+/// Abstraction for dispatching local system notifications, allowing unit tests
+/// to inject an in-memory sender without invoking native platform channels.
+abstract class NotificationSender {
+  Future<void> showNotification({
+    required int id,
+    required String title,
+    required String body,
+    required String severity,
+  });
+}
+
+class SentNotification {
+  final int id;
+  final String title;
+  final String body;
+  final String severity;
+
+  const SentNotification({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.severity,
+  });
+}
+
+/// Test-friendly in-memory notification sender that records dispatched alerts
+/// without calling platform channels.
+class InMemoryNotificationSender implements NotificationSender {
+  final List<SentNotification> sent = [];
+
+  @override
+  Future<void> showNotification({
+    required int id,
+    required String title,
+    required String body,
+    required String severity,
+  }) async {
+    sent.add(
+      SentNotification(
+        id: id,
+        title: title,
+        body: body,
+        severity: severity,
+      ),
+    );
+  }
+}
+
+class LocalNotificationService implements NotificationSender {
+  static final LocalNotificationService _instance =
+      LocalNotificationService._internal();
   factory LocalNotificationService() => _instance;
   LocalNotificationService._internal();
 
-  final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   Future<void> init() async {
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
 
-    const DarwinInitializationSettings initializationSettingsDarwin = DarwinInitializationSettings(
+    const DarwinInitializationSettings initializationSettingsDarwin =
+        DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
       requestSoundPermission: false,
     );
 
-    const InitializationSettings initializationSettings = InitializationSettings(
+    const InitializationSettings initializationSettings =
+        InitializationSettings(
       android: initializationSettingsAndroid,
       iOS: initializationSettingsDarwin,
     );
@@ -30,6 +82,7 @@ class LocalNotificationService {
     }
   }
 
+  @override
   Future<void> showNotification({
     required int id,
     required String title,
@@ -41,7 +94,8 @@ class LocalNotificationService {
     final importance = isHigh ? Importance.max : Importance.defaultImportance;
     final priority = isHigh ? Priority.high : Priority.defaultPriority;
 
-    final AndroidNotificationDetails androidDetails = AndroidNotificationDetails(
+    final AndroidNotificationDetails androidDetails =
+        AndroidNotificationDetails(
       'voltnaira_alerts',
       'VoltNaira Alerts',
       channelDescription: 'Notifications for VoltNaira system alerts',

@@ -41,3 +41,28 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Python telemetry server
+**/.venv/
+**/venv/
+**/__pycache__/
+**/.pytest_cache/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated build directories
+**/build/
+.dart_tool/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python coverage
+.coverage
+htmlcov/

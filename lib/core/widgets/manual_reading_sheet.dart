@@ -1,268 +1,193 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:intl/intl.dart';
-
-import '../../providers/system_provider.dart';
+import '../../core/design_system/fusion_ui.dart';
+import '../../models/energy_reading.dart';
 import '../../providers/notification_provider.dart';
 import '../../providers/savings_provider.dart';
-import '../../models/energy_reading.dart';
+import '../../providers/system_provider.dart';
 
-class ManualReadingSheet {
-  static void show(BuildContext context) {
-    final solarCtrl = TextEditingController();
-    final loadCtrl = TextEditingController();
-    double batteryLevel = 50.0;
-    bool gridUp = true;
-    final now = DateTime.now();
-    final format = DateFormat('MMM d, yyyy - h:mm a');
+class ManualReadingSheet extends StatefulWidget {
+  const ManualReadingSheet({super.key});
 
-    showModalBottomSheet(
+  static Future<void> show(BuildContext context) {
+    return FusionBottomSheet.show(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Theme.of(context).cardColor,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      title: 'Log Manual Reading',
+      subtitle: 'Saved locally to SQLite as verified customer telemetry',
+      builder: (_) => const ManualReadingSheet(),
+    );
+  }
+
+  @override
+  State<ManualReadingSheet> createState() => _ManualReadingSheetState();
+}
+
+class _ManualReadingSheetState extends State<ManualReadingSheet> {
+  final _formKey = GlobalKey<FormState>();
+  final _solarCtrl = TextEditingController(text: '2400');
+  final _loadCtrl = TextEditingController(text: '1150');
+
+  late DateTime _selectedDate;
+  late TimeOfDay _selectedTime;
+  double _batteryPercent = 78;
+  bool _gridUp = false;
+  String _source = 'solar';
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _selectedDate = now;
+    _selectedTime = TimeOfDay.fromDateTime(now);
+  }
+
+  @override
+  void dispose() {
+    _solarCtrl.dispose();
+    _loadCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+
+    try {
+      final timestamp = DateTime(
+        _selectedDate.year,
+        _selectedDate.month,
+        _selectedDate.day,
+        _selectedTime.hour,
+        _selectedTime.minute,
+      );
+
+      final reading = EnergyReading(
+        timestamp: timestamp,
+        solarWatts: double.parse(_solarCtrl.text.trim()),
+        loadWatts: double.parse(_loadCtrl.text.trim()),
+        batteryPercent: _batteryPercent,
+        gridStatus: _gridUp,
+        source: _source,
+        origin: DataOrigin.manual,
+      );
+
+      final sys = context.read<SystemProvider>();
+      final notif = context.read<NotificationProvider>();
+      final sav = context.read<SavingsProvider>();
+
+      await sys.addReading(reading, notif, sav.lifetimeSavings);
+
+      if (!mounted) return;
+      Navigator.pop(context);
+      FusionSnackbar.show(
+        context,
+        'Manual reading saved to local history.',
+        isSuccess: true,
+      );
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: FusionDatePicker(
+                  label: 'Reading Date',
+                  selectedDate: _selectedDate,
+                  onDateSelected: (d) => setState(() => _selectedDate = d),
+                ),
+              ),
+              const SizedBox(width: FusionSpacing.s12),
+              Expanded(
+                child: FusionTimePicker(
+                  label: 'Reading Time',
+                  selectedTime: _selectedTime,
+                  onTimeSelected: (t) => setState(() => _selectedTime = t),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: FusionSpacing.s12),
+          Row(
+            children: [
+              Expanded(
+                child: FusionTextField(
+                  controller: _solarCtrl,
+                  label: 'Solar (W)',
+                  keyboardType: TextInputType.number,
+                  prefixIcon: Icons.wb_sunny_outlined,
+                  validator: (v) {
+                    final num = double.tryParse(v ?? '');
+                    if (num == null || num < 0 || num > 100000) {
+                      return 'Enter 0–100000 W';
+                    }
+                    return null;
+                  },
+                ),
+              ),
+              const SizedBox(width: FusionSpacing.s12),
+              Expanded(
+                child: FusionTextField(
+                  controller: _loadCtrl,
+                  label: 'Load (W)',
+                  keyboardType: TextInputType.number,
+                  prefixIcon: Icons.bolt_outlined,
+                  validator: (v) {
+                    final num = double.tryParse(v ?? '');
+                    if (num == null || num < 0 || num > 100000) {
+                      return 'Enter 0–100000 W';
+                    }
+                    return null;
+                  },
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: FusionSpacing.s12),
+          FusionSlider(
+            label: 'Battery State of Charge',
+            valueLabel: '${_batteryPercent.round()}%',
+            value: _batteryPercent,
+            min: 0,
+            max: 100,
+            divisions: 100,
+            onChanged: (v) => setState(() => _batteryPercent = v),
+          ),
+          const SizedBox(height: FusionSpacing.s8),
+          FusionDropdown<String>(
+            label: 'Active Supply Source',
+            value: _source,
+            items: const ['solar', 'battery', 'grid'],
+            itemLabel: (s) => s[0].toUpperCase() + s.substring(1),
+            onChanged: (v) {
+              if (v != null) setState(() => _source = v);
+            },
+          ),
+          const SizedBox(height: FusionSpacing.s8),
+          FusionSwitch(
+            title: 'Utility Grid Available',
+            subtitle: 'Toggle on when PHCN / DisCo supply is present',
+            value: _gridUp,
+            onChanged: (v) => setState(() => _gridUp = v),
+          ),
+          const SizedBox(height: FusionSpacing.s16),
+          FusionPrimaryButton(
+            label: 'Save Verified Reading',
+            icon: Icons.check_rounded,
+            isLoading: _saving,
+            onPressed: _save,
+          ),
+        ],
       ),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (BuildContext context, StateSetter setModalState) {
-            return Padding(
-              padding: EdgeInsets.only(
-                bottom: MediaQuery.of(ctx).viewInsets.bottom,
-                left: 24,
-                right: 24,
-                top: 24,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Log Manual Reading',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface,
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Timestamp
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.access_time,
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                        size: 18,
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        format.format(now),
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                          fontSize: 14,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Solar Watts
-                  TextField(
-                    controller: solarCtrl,
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                    decoration: InputDecoration(
-                      labelText: 'Solar generating now (W)',
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
-                      ),
-                      filled: true,
-                      fillColor: Theme.of(context).scaffoldBackgroundColor,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
-                      ),
-                      prefixIcon: Icon(
-                        Icons.wb_sunny,
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Load Watts
-                  TextField(
-                    controller: loadCtrl,
-                    keyboardType: TextInputType.number,
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                    decoration: InputDecoration(
-                      labelText: 'Current load (estimated W)',
-                      labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5),
-                      ),
-                      filled: true,
-                      fillColor: Theme.of(context).scaffoldBackgroundColor,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
-                      ),
-                      prefixIcon: Icon(
-                        Icons.electrical_services,
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Battery Slider
-                  Text(
-                    'Current battery level',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                      fontSize: 14,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.battery_charging_full,
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                      ),
-                      Expanded(
-                        child: Slider(
-                          value: batteryLevel,
-                          min: 0,
-                          max: 100,
-                          divisions: 100,
-                          activeColor: Theme.of(context).colorScheme.primary,
-                          label: '${batteryLevel.toInt()}%',
-                          onChanged: (val) {
-                            setModalState(() => batteryLevel = val);
-                          },
-                        ),
-                      ),
-                      Text(
-                        '${batteryLevel.toInt()}%',
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-
-                  // Grid Status
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).scaffoldBackgroundColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              gridUp ? Icons.power : Icons.power_off,
-                              color: gridUp
-                                  ? Colors.blueAccent
-                                  : Theme.of(context).colorScheme.onSurface.withOpacity(0.54),
-                            ),
-                            const SizedBox(width: 12),
-                            Text(
-                              gridUp ? 'Grid Up' : 'Grid Down',
-                              style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
-                            ),
-                          ],
-                        ),
-                        Switch(
-                          value: gridUp,
-                          activeColor: Theme.of(context).colorScheme.primary,
-                          onChanged: (val) {
-                            setModalState(() => gridUp = val);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Save Button
-                  SizedBox(
-                    width: double.infinity,
-                    height: 56,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Theme.of(context).colorScheme.primary,
-                        foregroundColor: Colors.black,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
-                      onPressed: () async {
-                        final solarW = double.tryParse(solarCtrl.text) ?? 0.0;
-                        final loadW = double.tryParse(loadCtrl.text) ?? 0.0;
-
-                        String source = 'battery';
-                        if (solarW > loadW && !gridUp) source = 'solar';
-                        if (gridUp) source = 'grid';
-
-                        final reading = EnergyReading(
-                          timestamp: now,
-                          solarWatts: solarW,
-                          loadWatts: loadW,
-                          batteryPercent: batteryLevel,
-                          gridStatus: gridUp,
-                          source: source,
-                        );
-
-                        // Save to system provider
-                        ctx.read<SystemProvider>().addReading(
-                          reading,
-                          ctx.read<NotificationProvider>(),
-                          ctx.read<SavingsProvider>().lifetimeSavings,
-                        );
-
-                        // Persist to SharedPreferences list
-                        final prefs = await SharedPreferences.getInstance();
-                        final existingJson = prefs.getStringList('manual_readings') ?? [];
-                        existingJson.add(jsonEncode(reading.toJson()));
-                        await prefs.setStringList('manual_readings', existingJson);
-
-                        if (ctx.mounted) {
-                          Navigator.pop(ctx);
-                          ScaffoldMessenger.of(ctx).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                'Reading saved — dashboard updated ✓',
-                                style: TextStyle(
-                                  color: Theme.of(ctx).colorScheme.onSurface,
-                                ),
-                              ),
-                              backgroundColor: Colors.green,
-                              duration: const Duration(seconds: 2),
-                            ),
-                          );
-                        }
-                      },
-                      child: const Text(
-                        'Save Reading',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                ],
-              ),
-            );
-          },
-        );
-      },
     );
   }
 }

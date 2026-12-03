@@ -1,196 +1,71 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../../main.dart'; // To access ThemeNotifier
-import '../../services/local_notification_service.dart';
+import '../../core/design_system/fusion_ui.dart';
+import '../../main.dart';
 
-class ThemeSelectionScreen extends StatefulWidget {
-  const ThemeSelectionScreen({Key? key}) : super(key: key);
-
-  @override
-  State<ThemeSelectionScreen> createState() => _ThemeSelectionScreenState();
-}
-
-class _ThemeSelectionScreenState extends State<ThemeSelectionScreen> {
-  ThemeMode? _selectedMode;
-
-  Future<void> _selectTheme(ThemeMode mode) async {
-    await context.read<ThemeNotifier>().setTheme(mode);
-    await Future.delayed(const Duration(milliseconds: 100));
-    if (mounted) {
-      setState(() {
-        _selectedMode = mode;
-      });
-    }
-  }
-
-  Future<void> _continue() async {
-    if (_selectedMode == null) return;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('theme_selected', true);
-    
-    if (!mounted) return;
-
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        backgroundColor: Theme.of(context).cardColor,
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Stay informed 🔔', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
-          ],
-        ),
-        content: Text(
-          'Get notified when your battery is low, grid power changes, or you hit a savings milestone.',
-          style: TextStyle(
-            color: Theme.of(context).colorScheme.onSurface.withOpacity(0.8),
-            height: 1.4,
-            fontSize: 15,
-          ),
-        ),
-        actionsPadding: const EdgeInsets.only(right: 16, bottom: 16, left: 16),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              _goToNextScreen(prefs);
-            },
-            child: Text(
-              'Not now',
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6), fontWeight: FontWeight.bold),
-            ),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(ctx);
-              await LocalNotificationService().requestPermissions();
-              _goToNextScreen(prefs);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Colors.black,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            ),
-            child: const Text('Enable Notifications', style: TextStyle(fontWeight: FontWeight.bold)),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _goToNextScreen(SharedPreferences prefs) {
-    final isSetupComplete = prefs.getBool('hardware_setup_complete') ?? false;
-    if (mounted) {
-      if (isSetupComplete) {
-        Navigator.pushReplacementNamed(context, '/dashboard');
-      } else {
-        Navigator.pushReplacementNamed(context, '/hardware-setup');
-      }
-    }
-  }
+class ThemeSelectionScreen extends StatelessWidget {
+  const ThemeSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).colorScheme.primary;
+    final colors = context.fusionColors;
+    final themeNotifier = context.watch<ThemeNotifier>();
+    final current = themeNotifier.mode;
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: colors.background,
+      appBar: const FusionAppBar(title: 'Appearance'),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: FusionSpacing.screenPadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 24),
               Text(
-                'Choose your look',
-                style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyLarge?.color,
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                'Choose your VoltNaira Fusion canvas',
+                style: FusionTypography.h1(colors),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: FusionSpacing.s8),
               Text(
-                'You can change this anytime in Settings',
-                style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.5),
-                  fontSize: 16,
-                ),
+                'Switch anytime in Settings. Both palettes maintain calm contrast and crisp tabular metrics.',
+                style: FusionTypography.bodySecondary(colors),
               ),
-              const SizedBox(height: 32),
-              
-              Expanded(
-                child: ListView(
-                  physics: const BouncingScrollPhysics(),
-                  children: [
-                    _buildThemeCard(
-                      mode: ThemeMode.light,
-                      title: '☀️ Light Mode',
-                      subtitle: '',
-                      preview: Container(
-                        width: double.infinity,
-                        height: 60,
-                        color: Colors.white,
-                        child: const Center(child: Text('Light Background', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    _buildThemeCard(
-                      mode: ThemeMode.dark,
-                      title: '🌙 Dark Mode',
-                      subtitle: 'Recommended for night-time inverter checks',
-                      preview: Container(
-                        width: double.infinity,
-                        height: 60,
-                        color: const Color(0xFF0F0F11),
-                        child: const Center(child: Text('Dark Background', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    _buildThemeCard(
-                      mode: ThemeMode.system,
-                      title: '📱 System Default',
-                      subtitle: 'Matches your phone\'s theme setting',
-                      preview: Row(
-                        children: [
-                          Expanded(
-                            child: Container(
-                              height: 60,
-                              color: Colors.white,
-                              child: const Center(child: Text('System', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold))),
-                            ),
-                          ),
-                          Expanded(
-                            child: Container(
-                              height: 60,
-                              color: const Color(0xFF0F0F11),
-                              child: const Center(child: Text('Default', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold))),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              const SizedBox(height: FusionSpacing.s24),
+              _ThemeOptionCard(
+                title: 'Light Ivory Fusion',
+                subtitle: 'Warm architectural stone background with forest green accents.',
+                selected: current == ThemeMode.light,
+                previewBg: FusionPalette.lightBackground,
+                previewSurface: FusionPalette.lightSurface,
+                previewAccent: FusionPalette.forestGreen,
+                onTap: () => themeNotifier.setTheme(ThemeMode.light),
               ),
-              
-              const SizedBox(height: 24),
-              SizedBox(
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: _selectedMode != null ? _continue : null,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: primary,
-                    foregroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  child: const Text('Continue', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                ),
+              const SizedBox(height: FusionSpacing.s12),
+              _ThemeOptionCard(
+                title: 'Dark Charcoal Fusion',
+                subtitle: 'Soft slate-charcoal surface with vibrant emerald telemetry.',
+                selected: current == ThemeMode.dark,
+                previewBg: FusionPalette.darkBackground,
+                previewSurface: FusionPalette.darkSurface,
+                previewAccent: FusionPalette.emerald,
+                onTap: () => themeNotifier.setTheme(ThemeMode.dark),
+              ),
+              const SizedBox(height: FusionSpacing.s12),
+              _ThemeOptionCard(
+                title: 'Follow System Setting',
+                subtitle: 'Automatically matches your Android light/dark schedule.',
+                selected: current == ThemeMode.system,
+                previewBg: colors.surfaceSubtle,
+                previewSurface: colors.surface,
+                previewAccent: colors.solar,
+                onTap: () => themeNotifier.setTheme(ThemeMode.system),
+              ),
+              const Spacer(),
+              FusionPrimaryButton(
+                label: 'Continue to System Setup',
+                icon: Icons.arrow_forward_rounded,
+                onPressed: () =>
+                    Navigator.pushNamed(context, '/hardware-setup'),
               ),
             ],
           ),
@@ -198,66 +73,84 @@ class _ThemeSelectionScreenState extends State<ThemeSelectionScreen> {
       ),
     );
   }
+}
 
-  Widget _buildThemeCard({
-    required ThemeMode mode,
-    required String title,
-    required String subtitle,
-    required Widget preview,
-  }) {
-    final isSelected = _selectedMode == mode;
-    final primary = Theme.of(context).colorScheme.primary;
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-    
-    return GestureDetector(
-      onTap: () => _selectTheme(mode),
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: isSelected ? primary : Theme.of(context).colorScheme.onSurface.withOpacity(0.1),
-            width: isSelected ? 2 : 1,
-          ),
-          boxShadow: isDarkMode ? null : [
-            BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4)),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+class _ThemeOptionCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final Color previewBg;
+  final Color previewSurface;
+  final Color previewAccent;
+  final VoidCallback onTap;
+
+  const _ThemeOptionCard({
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.previewBg,
+    required this.previewSurface,
+    required this.previewAccent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.fusionColors;
+    return FusionCard(
+      onTap: onTap,
+      borderColor: selected ? colors.primary : colors.border,
+      backgroundColor: selected ? colors.softAccent : colors.surface,
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: previewBg,
+              borderRadius: FusionRadius.mdBorder,
+              border: Border.all(color: colors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: TextStyle(
-                    color: Theme.of(context).textTheme.bodyLarge?.color,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
+                Expanded(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: previewSurface,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
                   ),
                 ),
-                if (isSelected) Icon(Icons.check_circle, color: primary),
+                const SizedBox(height: 4),
+                Container(
+                  height: 8,
+                  width: 28,
+                  decoration: BoxDecoration(
+                    color: previewAccent,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
               ],
             ),
-            if (subtitle.isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(
-                subtitle,
-                style: TextStyle(
-                  color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.5),
-                  fontSize: 12,
-                ),
-              ),
-            ],
-            const SizedBox(height: 16),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: preview,
+          ),
+          const SizedBox(width: FusionSpacing.s16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: FusionTypography.h3(colors)),
+                const SizedBox(height: 4),
+                Text(subtitle, style: FusionTypography.caption(colors)),
+              ],
             ),
-          ],
-        ),
+          ),
+          Icon(
+            selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+            color: selected ? colors.primary : colors.textMuted,
+          ),
+        ],
       ),
     );
   }

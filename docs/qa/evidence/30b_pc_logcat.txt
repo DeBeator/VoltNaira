@@ -1,0 +1,20 @@
+12-03 20:51:54.652 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:55.025 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:55.025 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:55.544 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:55.544 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:55.650  8073  8073 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-03 20:51:55.912 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:55.912 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:55.981  1440  1440 D AS.AudioService: Accessibility volume enabled = false
+12-03 20:51:56.090 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:56.090 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:56.394 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:56.394 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:56.494 16771 16771 W Bundle  : Attempt to cast generated internal exception:
+12-03 20:51:56.494 16771 16771 W Bundle  : java.lang.ClassCastException: android.text.SpannableString cannot be cast to java.lang.String
+12-03 20:51:57.532  1180  1180 I thermal_repeater: socket -1
+12-03 20:51:57.750  1205  1205 V thermal_src: TA_DAEMON_CMD_GET_TPCB:ERROR ret=-1
+12-03 20:51:57.750  1205  1205 E thermal_src: get_tpcb_from_kernel:error -1. retry...
+12-03 20:51:57.751  1205  1205 V thermal_src: TA_DAEMON_CMD_SET_TTJ:ERROR ret=-1
+12-03 20:51:57.751  1205  1205 E thermal_src: set_ttj_to_kernel 2:error -1

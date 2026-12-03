@@ -1,152 +1,147 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:provider/provider.dart';
 
+import 'core/design_system/fusion_ui.dart';
+import 'providers/device_provider.dart';
+import 'providers/intelligence_provider.dart';
+import 'providers/notification_provider.dart';
+import 'providers/savings_provider.dart';
+import 'providers/system_provider.dart';
+import 'providers/telemetry_server_provider.dart';
 import 'views/dashboard_view.dart';
-import 'views/analytics_view.dart';
-import 'views/installers_view.dart';
+import 'views/devices_view.dart';
+import 'views/energy_view.dart';
+import 'views/intelligence_view.dart';
 import 'views/profile_view.dart';
-import 'views/diagnostics_view.dart';
-
-import 'core/utils/tour_keys.dart';
-import 'core/widgets/manual_reading_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   State<HomeScreen> createState() => HomeScreenState();
 }
 
 class HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
-  late final PageController _pageController;
+  int _selectedIndex = 0;
+
+  SystemProvider? _sysProvider;
+  SavingsProvider? _savProvider;
+  TelemetryServerProvider? _telemetryProvider;
 
   void setTab(int index) {
-    _onTabTapped(index);
-  }
-
-  void _checkVisitedInstallers(int index) {
-    if (index == 2) {
-      SharedPreferences.getInstance().then((prefs) {
-        if (prefs.getBool('visited_installers') != true) {
-          prefs.setBool('visited_installers', true);
-          setState(() {});
-        }
-      });
-    }
+    if (index < 0 || index > 4) return;
+    if (_selectedIndex == index) return;
+    setState(() {
+      _selectedIndex = index;
+    });
   }
 
   @override
   void initState() {
     super.initState();
-    _pageController = PageController(initialPage: _currentIndex);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _attachAndSync();
+    });
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
-    if (args != null && args.containsKey('tabIndex')) {
-      final tabIndex = args['tabIndex'] as int;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          _onTabTapped(tabIndex);
-        }
-      });
-    }
+  void _attachAndSync() {
+    _sysProvider = context.read<SystemProvider>();
+    _savProvider = context.read<SavingsProvider>();
+    _telemetryProvider = context.read<TelemetryServerProvider>();
+
+    _sysProvider?.addListener(_onDomainUpdated);
+    _savProvider?.addListener(_onDomainUpdated);
+    _telemetryProvider?.addListener(_onDomainUpdated);
+    _onDomainUpdated();
+  }
+
+  void _onDomainUpdated() {
+    if (!mounted) return;
+    final sys = _sysProvider;
+    final sav = _savProvider;
+    final telemetry = _telemetryProvider;
+    if (sys == null || sav == null || telemetry == null) return;
+
+    final latest = sys.readings.isNotEmpty ? sys.readings.last : null;
+    context.read<DeviceProvider>().syncWithSystem(
+          profile: sys.profile,
+          latestReading: latest,
+          isConnected: sys.isConnected,
+          isDemoMode: sys.isDemoMode,
+          fromLocalServer: telemetry.isConnected,
+        );
+
+    context.read<IntelligenceProvider>().refreshAnalysis(
+          profile: sys.profile,
+          readings: sys.readings,
+          summary: sav.displayTodaySummary,
+          runtime: sav.batteryRuntimeEstimate,
+          isDemoMode: sys.isDemoMode,
+          fromLocalServer: telemetry.isConnected,
+        );
   }
 
   @override
   void dispose() {
-    _pageController.dispose();
+    _sysProvider?.removeListener(_onDomainUpdated);
+    _savProvider?.removeListener(_onDomainUpdated);
+    _telemetryProvider?.removeListener(_onDomainUpdated);
     super.dispose();
-  }
-
-  void _onPageChanged(int index) {
-    setState(() => _currentIndex = index);
-    _checkVisitedInstallers(index);
-  }
-
-  void _onTabTapped(int index) {
-    _pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
-    );
-    _checkVisitedInstallers(index);
-  }
-
-  void _showManualReadingSheet() {
-    ManualReadingSheet.show(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor, // Deep charcoal background
-      body: PageView(
-        controller: _pageController,
-        onPageChanged: _onPageChanged,
-        physics: const BouncingScrollPhysics(),
-        children: const [
-          DashboardView(),
-          AnalyticsView(),
-          InstallersView(),
-          ProfileView(),
-          DiagnosticsView(),
-        ],
+    final unreadAlerts = context.watch<NotificationProvider>().unreadCount;
+
+    final pages = [
+      DashboardView(
+        onOpenEnergyTab: () => setTab(1),
+        onOpenIntelligenceTab: () => setTab(2),
+        onOpenDevicesTab: () => setTab(3),
       ),
-      floatingActionButton: _currentIndex == 0
-          ? FloatingActionButton(
-              key: TourKeys.fabKey,
-              onPressed: _showManualReadingSheet,
-              backgroundColor: Theme.of(context).colorScheme.primary,
-              foregroundColor: Colors.black,
-              child: const Icon(Icons.add, size: 28),
-            )
-          : null,
-      bottomNavigationBar: NavigationBarTheme(
-        data: NavigationBarThemeData(
-          indicatorColor: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-          labelTextStyle: MaterialStateProperty.resolveWith((states) {
-            if (states.contains(MaterialState.selected)) {
-              return TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 12, fontWeight: FontWeight.bold);
-            }
-            return TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5), fontSize: 12, fontWeight: FontWeight.normal);
-          }),
-        ),
-        child: NavigationBar(
-          backgroundColor: Theme.of(context).cardColor, // Slightly lighter charcoal
-          selectedIndex: _currentIndex,
-          onDestinationSelected: _onTabTapped,
-          destinations: [
-            NavigationDestination(
-              icon: Icon(Icons.dashboard_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-              selectedIcon: Icon(Icons.dashboard, color: Theme.of(context).colorScheme.primary),
-              label: 'Dashboard',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.insights_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-              selectedIcon: Icon(Icons.insights, color: Theme.of(context).colorScheme.primary),
-              label: 'Analytics',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.handyman_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-              selectedIcon: Icon(Icons.handyman, color: Theme.of(context).colorScheme.primary),
-              label: 'Installers',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-              selectedIcon: Icon(Icons.person, color: Theme.of(context).colorScheme.primary),
-              label: 'Profile',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.build_circle_outlined, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.5)),
-              selectedIcon: Icon(Icons.build_circle, color: Theme.of(context).colorScheme.primary),
-              label: 'Health',
-            ),
-          ],
-        ),
+      const EnergyView(),
+      const IntelligenceView(),
+      const DevicesView(),
+      const ProfileView(),
+    ];
+
+    return Scaffold(
+      body: IndexedStack(
+        index: _selectedIndex,
+        children: pages,
+      ),
+      bottomNavigationBar: FusionBottomNavigation(
+        currentIndex: _selectedIndex,
+        onTap: setTab,
+        destinations: [
+          FusionNavDestination(
+            label: 'Home',
+            icon: Icons.home_outlined,
+            activeIcon: Icons.home_rounded,
+            badgeCount: unreadAlerts,
+          ),
+          const FusionNavDestination(
+            label: 'Energy',
+            icon: Icons.bolt_outlined,
+            activeIcon: Icons.bolt_rounded,
+          ),
+          const FusionNavDestination(
+            label: 'Intelligence',
+            icon: Icons.auto_awesome_outlined,
+            activeIcon: Icons.auto_awesome_rounded,
+          ),
+          const FusionNavDestination(
+            label: 'Devices',
+            icon: Icons.devices_outlined,
+            activeIcon: Icons.devices_rounded,
+          ),
+          const FusionNavDestination(
+            label: 'Profile',
+            icon: Icons.person_outline_rounded,
+            activeIcon: Icons.person_rounded,
+          ),
+        ],
       ),
     );
   }

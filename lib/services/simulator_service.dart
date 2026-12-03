@@ -20,11 +20,12 @@ class SimulatorService extends ChangeNotifier {
   Timer? _timer;
   bool _isRunning = false;
   SimulationSpeed _currentSpeed = SimulationSpeed.realTime;
-  DateTime _simulatedTime = DateTime(2026, 6, 14, 6, 0); // start at 06:00
+  DateTime _simulatedTime = _todayAt(6, 0);
   double _simulatedBatteryPercent = 80.0;
 
   // Scenario presets / states
   double _solarEfficiencyMultiplier = 1.0;
+  double _loadMultiplier = 1.0;
   bool _isGridForcedOut = false;
   DateTime? _gridOutageEndTime;
   double? _forcedBatteryPercent;
@@ -37,6 +38,11 @@ class SimulatorService extends ChangeNotifier {
 
   // Live values preview
   EnergyReading? _latestReadingPreview;
+
+  static DateTime _todayAt(int hour, int minute) {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, hour, minute);
+  }
 
   SimulatorService(
     this._systemProvider,
@@ -61,26 +67,55 @@ class SimulatorService extends ChangeNotifier {
   double get simulatedBatteryPercent => _simulatedBatteryPercent;
   EnergyReading? get latestReadingPreview => _latestReadingPreview;
   double get solarEfficiencyMultiplier => _solarEfficiencyMultiplier;
+  double get loadMultiplier => _loadMultiplier;
   bool get isGridForcedOut => _isGridForcedOut;
 
   // Actions
+  void setSpeed(SimulationSpeed speed) {
+    if (_isRunning) {
+      start(speed);
+    } else {
+      _currentSpeed = speed;
+      notifyListeners();
+    }
+  }
+
   void start(SimulationSpeed speed) {
-    stop();
+    _timer?.cancel();
+    _timer = null;
     _isRunning = true;
     _currentSpeed = speed;
+    if (_simulatedTime.year != DateTime.now().year ||
+        _simulatedTime.month != DateTime.now().month ||
+        _simulatedTime.day != DateTime.now().day) {
+      _simulatedTime = _todayAt(6, 0);
+    }
     _systemProvider.setConnected(true);
 
     final duration = speed == SimulationSpeed.realTime
         ? const Duration(seconds: 30)
         : const Duration(seconds: 2);
 
+    // Emit one initial reading immediately so the dashboard updates right away.
+    final initial = _generateReading();
+    _latestReadingPreview = initial;
+    _systemProvider.addReading(
+      initial,
+      _notificationProvider,
+      _savingsProvider.lifetimeSavings,
+    );
+
     _timer = Timer.periodic(duration, (timer) {
       final r = _generateReading();
       _latestReadingPreview = r;
-      _systemProvider.addReading(r, _notificationProvider, _savingsProvider.lifetimeSavings);
+      _systemProvider.addReading(
+        r,
+        _notificationProvider,
+        _savingsProvider.lifetimeSavings,
+      );
       notifyListeners();
     });
-    
+
     notifyListeners();
   }
 
@@ -88,15 +123,20 @@ class SimulatorService extends ChangeNotifier {
     _timer?.cancel();
     _timer = null;
     _isRunning = false;
-    _systemProvider.setConnected(false);
+    if (!_systemProvider.isDemoMode) {
+      _systemProvider.setConnected(false);
+    }
     notifyListeners();
   }
 
   void reset() {
-    stop();
-    _simulatedTime = DateTime(2026, 6, 14, 6, 0);
+    _timer?.cancel();
+    _timer = null;
+    _isRunning = false;
+    _simulatedTime = _todayAt(6, 0);
     _simulatedBatteryPercent = 80.0;
     _solarEfficiencyMultiplier = 1.0;
+    _loadMultiplier = 1.0;
     _isGridForcedOut = false;
     _gridOutageEndTime = null;
     _forcedBatteryPercent = null;
@@ -105,33 +145,47 @@ class SimulatorService extends ChangeNotifier {
     _outagesToday.clear();
     _lastOutageGenDay = -1;
     _latestReadingPreview = null;
-    
-    // Reset system readings
-    _systemProvider.clearReadings();
+
+    // Exit Demo Mode and clear simulated readings only (real readings stay intact).
+    _systemProvider.exitDemoMode();
     notifyListeners();
   }
 
-  void generateInstantDay() {
-    // Generates 96 readings spanning a full day immediately (every 15 mins)
-    // Starting at 00:00, incrementing by 15 mins per reading.
-    stop();
-    _simulatedTime = DateTime(2026, 6, 14, 0, 0);
+  Future<void> generateInstantDay() async {
+    _timer?.cancel();
+    _timer = null;
+    _isRunning = false;
+    _simulatedTime = _todayAt(0, 0);
     _simulatedBatteryPercent = 80.0;
     _currentSpeed = SimulationSpeed.instant;
 
+    final batch = <EnergyReading>[];
     for (int i = 0; i < 96; i++) {
-      final r = _generateReading();
-      _systemProvider.addReading(r, _notificationProvider, _savingsProvider.lifetimeSavings);
+      batch.add(_generateReading());
     }
 
-    _latestReadingPreview = _systemProvider.readings.isNotEmpty ? _systemProvider.readings.last : null;
-    _systemProvider.setConnected(true);
+    await _systemProvider.addSimulatedReadingsBatch(
+      batch,
+      _notificationProvider,
+      _savingsProvider.lifetimeSavings,
+    );
+
+    _latestReadingPreview = batch.isNotEmpty ? batch.last : null;
     notifyListeners();
   }
 
   // Presets & Scenarios
+  void applyNormalDayPreset() {
+    _solarEfficiencyMultiplier = 1.0;
+    _loadMultiplier = 1.0;
+    _isGridForcedOut = false;
+    _gridOutageEndTime = null;
+    notifyListeners();
+  }
+
   void applySunnyPreset() {
-    _solarEfficiencyMultiplier = 1.2; // Extra sunny!
+    _solarEfficiencyMultiplier = 1.2;
+    _loadMultiplier = 1.0;
     notifyListeners();
   }
 
@@ -140,12 +194,15 @@ class SimulatorService extends ChangeNotifier {
     notifyListeners();
   }
 
+  void applyHighConsumptionPreset() {
+    _loadMultiplier = 1.8;
+    notifyListeners();
+  }
+
   void forceGridOutageNow() {
     _isGridForcedOut = true;
-    // Force outage for the next 2 simulated hours
-    final double minutesPerTick = _currentSpeed == SimulationSpeed.realTime ? 0.5 : 15.0;
-    final int hoursToForce = 2;
-    _gridOutageEndTime = _simulatedTime.add(Duration(hours: hoursToForce));
+    const int hoursToForce = 2;
+    _gridOutageEndTime = _simulatedTime.add(const Duration(hours: hoursToForce));
     notifyListeners();
   }
 
@@ -157,15 +214,18 @@ class SimulatorService extends ChangeNotifier {
 
   void forceHeavyLoadSpike() {
     final double capacity = _systemProvider.profile?.totalArrayWattage ?? 3000.0;
-    _forcedLoadWatts = capacity * 2.0;
-    _forcedLoadTicksRemaining = _currentSpeed == SimulationSpeed.realTime ? 4 : 1; // 2 minutes in realTime, 1 tick in FF
+    final double safeCap = capacity > 0 ? capacity : 3000.0;
+    _forcedLoadWatts = safeCap * 2.0;
+    _forcedLoadTicksRemaining =
+        _currentSpeed == SimulationSpeed.realTime ? 4 : 1;
     notifyListeners();
   }
 
-  // Math simulation logic
+  // Deterministic/jittered physics simulation logic
   EnergyReading _generateReading() {
     final double capacity = _systemProvider.profile?.totalArrayWattage ?? 3000.0;
     final double actualCapacity = capacity > 0 ? capacity : 3000.0;
+    final random = Random();
 
     final hour = _simulatedTime.hour;
     final minute = _simulatedTime.minute;
@@ -177,18 +237,18 @@ class SimulatorService extends ChangeNotifier {
       _lastOutageGenDay = _simulatedTime.day;
     }
 
-    // Check grid status
     bool isGridOut = false;
-    for (var outage in _outagesToday) {
-      if (_simulatedTime.isAfter(outage['start']!) && _simulatedTime.isBefore(outage['end']!)) {
+    for (final outage in _outagesToday) {
+      if (_simulatedTime.isAfter(outage['start']!) &&
+          _simulatedTime.isBefore(outage['end']!)) {
         isGridOut = true;
         break;
       }
     }
 
-    // Check forced outage override
     if (_isGridForcedOut) {
-      if (_gridOutageEndTime != null && _simulatedTime.isBefore(_gridOutageEndTime!)) {
+      if (_gridOutageEndTime != null &&
+          _simulatedTime.isBefore(_gridOutageEndTime!)) {
         isGridOut = true;
       } else {
         _isGridForcedOut = false;
@@ -201,29 +261,22 @@ class SimulatorService extends ChangeNotifier {
     // 2. Solar Output (solarWatts)
     double baseSolarFraction = 0.0;
     if (timeFraction >= 5.5 && timeFraction < 7.0) {
-      // Sunrise
       baseSolarFraction = 0.3 * ((timeFraction - 5.5) / 1.5);
     } else if (timeFraction >= 7.0 && timeFraction < 12.0) {
-      // Morning climb
       baseSolarFraction = 0.3 + 0.7 * ((timeFraction - 7.0) / 5.0);
     } else if (timeFraction >= 12.0 && timeFraction < 14.0) {
-      // Peak midday with slight fluctuations
-      baseSolarFraction = 0.95 + (Random().nextDouble() * 0.1 - 0.05);
+      baseSolarFraction = 0.95 + (random.nextDouble() * 0.1 - 0.05);
     } else if (timeFraction >= 14.0 && timeFraction < 18.0) {
-      // Afternoon decline
       baseSolarFraction = 0.2 + 0.8 * ((18.0 - timeFraction) / 4.0);
     } else if (timeFraction >= 18.0 && timeFraction < 19.0) {
-      // Sunset
       baseSolarFraction = 0.2 * ((19.0 - timeFraction) / 1.0);
     }
 
     double finalSolarFraction = baseSolarFraction * _solarEfficiencyMultiplier;
-    // Sensor jitter ±3%
-    finalSolarFraction += (Random().nextDouble() * 0.06 - 0.03);
+    finalSolarFraction += (random.nextDouble() * 0.06 - 0.03);
     finalSolarFraction = finalSolarFraction.clamp(0.0, 1.0);
 
     double solarWatts = finalSolarFraction * actualCapacity;
-    // Hard night cutoff
     if (hour >= 19 || hour < 5 || (hour == 5 && minute < 30)) {
       solarWatts = 0.0;
     }
@@ -231,19 +284,17 @@ class SimulatorService extends ChangeNotifier {
     // 3. Load (loadWatts)
     double baseLoad = 0.15 * actualCapacity;
     if (hour >= 6 && hour < 8) {
-      // Morning spike
       baseLoad += 0.40 * actualCapacity;
     } else if (hour >= 18 && hour < 22) {
-      // Evening spike
       baseLoad += 0.60 * actualCapacity;
     }
 
-    // Random spike 5% chance
-    if (Random().nextDouble() < 0.05) {
+    if (random.nextDouble() < 0.05) {
       baseLoad += 0.50 * actualCapacity;
     }
 
-    // Apply forced load override
+    baseLoad *= _loadMultiplier;
+
     if (_forcedLoadWatts != null && _forcedLoadTicksRemaining > 0) {
       baseLoad = _forcedLoadWatts!;
       _forcedLoadTicksRemaining--;
@@ -252,8 +303,9 @@ class SimulatorService extends ChangeNotifier {
       }
     }
 
-    // Load noise ±2%
-    double loadWatts = (baseLoad + (Random().nextDouble() * 0.04 - 0.02) * actualCapacity).clamp(50.0, double.infinity);
+    double loadWatts = (baseLoad +
+            (random.nextDouble() * 0.04 - 0.02) * actualCapacity)
+        .clamp(50.0, double.infinity);
 
     // 4. Battery SoC (batteryPercent)
     if (_forcedBatteryPercent != null) {
@@ -261,43 +313,49 @@ class SimulatorService extends ChangeNotifier {
       _forcedBatteryPercent = null;
     }
 
-    final double minutesPerTick = _currentSpeed == SimulationSpeed.realTime ? 0.5 : 15.0;
-    final double batteryVoltage = _systemProvider.profile?.batteryVoltage ?? 48.0;
-    final double batteryCapacityAh = _systemProvider.profile?.batteryCapacityAh ?? 200.0;
+    final double minutesPerTick =
+        _currentSpeed == SimulationSpeed.realTime ? 0.5 : 15.0;
+    final double batteryVoltage =
+        _systemProvider.profile?.batteryVoltage ?? 48.0;
+    final double batteryCapacityAh =
+        _systemProvider.profile?.batteryCapacityAh ?? 200.0;
     double totalBatteryWh = batteryCapacityAh * batteryVoltage;
-    if (totalBatteryWh <= 0) totalBatteryWh = 9600.0; // fallback
+    if (totalBatteryWh <= 0) totalBatteryWh = 9600.0;
 
     final double netPower = solarWatts - loadWatts;
     final double deltaEnergyWh = netPower * (minutesPerTick / 60.0);
     final double deltaPercent = (deltaEnergyWh / totalBatteryWh) * 100.0;
 
-    final double safMinPercent = (_systemProvider.profile?.safMinSoC ?? 0.2) * 100.0;
-    final double minPercentAllowed = gridStatus ? safMinPercent : 5.0; // can draw critical below safMinSoC if grid is out
+    final double safMinPercent =
+        (_systemProvider.profile?.safMinSoC ?? 0.2) * 100.0;
+    final double minPercentAllowed = gridStatus ? safMinPercent : 5.0;
 
-    _simulatedBatteryPercent = (_simulatedBatteryPercent + deltaPercent).clamp(minPercentAllowed, 100.0);
+    _simulatedBatteryPercent = (_simulatedBatteryPercent + deltaPercent)
+        .clamp(minPercentAllowed, 100.0);
 
     // 5. Source determination
     String source;
     if (solarWatts >= loadWatts) {
-      source = "solar";
+      source = 'solar';
     } else if (_simulatedBatteryPercent > safMinPercent) {
-      source = "battery";
+      source = 'battery';
     } else if (gridStatus) {
-      source = "grid";
+      source = 'grid';
     } else {
-      source = "battery"; // critical draw
+      source = 'battery';
     }
 
     final reading = EnergyReading(
       timestamp: _simulatedTime,
       solarWatts: double.parse(solarWatts.toStringAsFixed(1)),
       loadWatts: double.parse(loadWatts.toStringAsFixed(1)),
-      batteryPercent: double.parse(_simulatedBatteryPercent.toStringAsFixed(1)),
+      batteryPercent:
+          double.parse(_simulatedBatteryPercent.toStringAsFixed(1)),
       gridStatus: gridStatus,
       source: source,
+      origin: DataOrigin.simulated,
     );
 
-    // Increment simulatedTime
     if (_currentSpeed == SimulationSpeed.realTime) {
       _simulatedTime = _simulatedTime.add(const Duration(seconds: 30));
     } else {
@@ -315,14 +373,20 @@ class SimulatorService extends ChangeNotifier {
       for (int i = 0; i < numOutages; i++) {
         int startHour;
         if (random.nextDouble() < 0.6) {
-          startHour = 18 + random.nextInt(6); // 18-23
+          startHour = 18 + random.nextInt(6);
         } else {
-          startHour = random.nextInt(18); // 0-17
+          startHour = random.nextInt(18);
         }
         int startMinute = random.nextInt(60);
         final durationHours = random.nextInt(6) + 1;
 
-        final start = DateTime(_simulatedTime.year, _simulatedTime.month, _simulatedTime.day, startHour, startMinute);
+        final start = DateTime(
+          _simulatedTime.year,
+          _simulatedTime.month,
+          _simulatedTime.day,
+          startHour,
+          startMinute,
+        );
         final end = start.add(Duration(hours: durationHours));
         _outagesToday.add({'start': start, 'end': end});
       }

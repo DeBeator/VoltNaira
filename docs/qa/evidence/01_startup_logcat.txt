@@ -1,0 +1,231 @@
+--------- beginning of system
+12-03 20:27:45.695  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.samsung.android.game.gamehome/.receiver.NotificationListenerOverR in 3356ms for mem-pressure-event
+--------- beginning of main
+12-03 20:27:45.695 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libforce_dlopen.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.695 25691 25691 W droid.rubin.app: Long monitor contention with owner RunestoneThread (25882) at void N4.a.e()(SourceFile:-1) waiters=0 in com.samsung.android.rubin.inferenceengine.contextanalytics.engine.loggers.DataLogger r5.a.b(java.lang.Class) for 2.688s
+12-03 20:27:45.695  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService in 23356ms for mem-pressure-event
+12-03 20:27:45.695  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 43356ms for mem-pressure-event
+12-03 20:27:45.695   362   362 I lmkd    : cached 0, sandbox(not0) 0
+12-03 20:27:45.695   362   362 D lmkd    : No processes to kill with adj score >= 850
+12-03 20:27:45.695  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 63356ms for mem-pressure-event
+12-03 20:27:45.696  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 651516ms for mem-pressure-event
+12-03 20:27:45.697  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 731517ms for mem-pressure-event
+12-03 20:27:45.697 25691 25882 I Rubin   : [42612] N4.c.f(SourceFile:17) : Push : SMP init
+12-03 20:27:45.697  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 811518ms for mem-pressure-event
+12-03 20:27:45.697  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 891523ms for mem-pressure-event
+12-03 20:27:45.697  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 971523ms for mem-pressure-event
+12-03 20:27:45.697 25691 25882 I Rubin   : [42612] N4.c.f(SourceFile:99) : enable firebase messaging auto init
+12-03 20:27:45.697 26047 26196 I SamsungAccount: [QrNfcRepository] registerReceiver com.samsung.android.samsungaccount.authentication.service.NfcStateReceiver@64286e8
+12-03 20:27:45.698 25782 25916 D nativeloader: Load /data/user_de/10/com.google.android.gms/app_chimera/m/000000d9/dl-TfliteDynamiteDynamite.integ_264010405100400.apk!/lib/arm64-v8a/libtflite_gmscore_jni.so using isolated ns clns-12 (caller=/data/user_de/10/com.google.android.gms/app_chimera/m/000000d9/dl-TfliteDynamiteDynamite.integ_264010405100400.apk!classes2.dex): ok
+12-03 20:27:45.699 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libandroid_aware_dlopen.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.701 26047 26317 I DIAGMON_SDK[605079][773-399-565755] : Agreement value: D
+12-03 20:27:45.701 26047 26317 I DIAGMON_SDK[605079][773-399-565755] : Request Service Registration
+12-03 20:27:45.702 25691 25882 I SmpLog  : [SMP] init. S:true P:FCM_PRIMARY_MODE A:a
+12-03 20:27:45.705 16771 25001 I AdvertisingIdClient: shouldSendLog 860578417
+12-03 20:27:45.705 16771 25001 I AdvertisingIdClient: GetInfoInternal elapse 351ms
+12-03 20:27:45.709   362   362 I lmkd    : cached 0, sandbox(not0) 0
+12-03 20:27:45.709   362   362 I lmkd    : Reclaim 'com.samsung.android.rubin.app' (25691), uid 10086, oom_score_adj 915, state 19 to free 149824kB rss, 33408kB swap; reason: low watermark is breached and swap is low (2304104kB < 2348808kB)
+12-03 20:27:45.711 26212 26212 W SoLoader[NativeDeps]: Falling back to custom ELF parsing when loading libc++_shared.so, this can be slow
+12-03 20:27:45.712 26047 26335 D WM-SystemJobScheduler: Scheduling work ID cc3d638f-8538-457d-a7d8-c56fda1fe35aJob ID 119395
+12-03 20:27:45.723 25782 25916 I TFLite-in-PlayServices: Initialized module.
+12-03 20:27:45.730 26047 26335 D WM-GreedyScheduler: Starting work for cc3d638f-8538-457d-a7d8-c56fda1fe35a
+12-03 20:27:45.741 26210 26210 I Finsky  : [2] This process start was not selected for Play memory metrics collection.
+12-03 20:27:45.750 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libc++_shared.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.754 26210 26297 I Finsky  : [42632] RECEIVER_SINGLE_USER_SETTINGS#logWorkEndAndFinishGoAsync: SUCCESS
+12-03 20:27:45.756 26047 26321 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package com.android.libcore cannot be found on the device
+12-03 20:27:45.765 26210 26294 I Finsky  : [42629] Device is eligible for platform Cronet and will attempt to use it.
+12-03 20:27:45.768 26212 26212 W SoLoader[NativeDeps]: Falling back to custom ELF parsing when loading libsigmux.so, this can be slow
+12-03 20:27:45.772 26210 26295 I Finsky  : [42630] Enqueuing libraries load for 455887869
+12-03 20:27:45.772  4078 29472 I DMASA[D][773-399-565755]: [DiagmonProvider]Received msg based on provider : registration / register_service
+12-03 20:27:45.780 26047 26332 D WM-Processor: qz3: processing WorkGenerationalId(workSpecId=cc3d638f-8538-457d-a7d8-c56fda1fe35a, generation=0)
+12-03 20:27:45.780 26210 26210 I Finsky  : [2] Memory trim requested to level 40
+12-03 20:27:45.781 16771 25001 D AdvertisingIdClient: AdvertisingIdClient already created.
+12-03 20:27:45.781 16771 25001 D AdvertisingIdClient: AdvertisingIdClient is not bounded. Starting to bind it...
+12-03 20:27:45.781 26210 26210 I Finsky  : [2] Flushing in-memory image cache
+12-03 20:27:45.782 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libsigmux.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.797 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libbreakpad.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.797  4078 29472 I DMASA[D][773-399-565755]: [DiagmonProvider]Signature Check Success
+12-03 20:27:45.798  4078 29472 I DMASA[D][773-399-565755]: [DiagmonProvider]Action : Register service
+12-03 20:27:45.801  4078 29472 I DMASA[D][773-399-565755]: [a]Service Agree: true
+12-03 20:27:45.801  4078 29472 I DMASA[D][773-399-565755]: [a]Device ID is null or empty
+12-03 20:27:45.801  4078 29472 I DMASA[D][773-399-565755]: [a]Tracking ID is null or empty
+12-03 20:27:45.803  4078 29472 I DMASA[D][773-399-565755]: [DiagmonProvider]INVALID SERVICE ID (RETIRED_SERVICE) [773-399-565755]
+12-03 20:27:45.799 26212 26212 W SoLoader: Loading breakpad_cpp_helper on the main thread
+12-03 20:27:45.804  4078 29472 I DMASA[D]: [b][773-399-565755] Failed : invalid service id (retired service)
+12-03 20:27:45.805 26047 26335 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+12-03 20:27:45.812 26047 26047 D WM-WorkerWrapper: Starting work for com.samsung.android.samsungaccount.samsunganalytics.AnalyticsWorker
+12-03 20:27:45.815 26047 26047 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=cc3d638f-8538-457d-a7d8-c56fda1fe35a, generation=0)
+12-03 20:27:45.816 26047 26350 I SamsungAccount: [SamsungAnalyticsWrapper] setSessionId
+12-03 20:27:45.820 26210 26294 I cn_CronetLibraryLoader: Cronet version: 150.0.7871.41, arch: aarch64
+12-03 20:27:45.821 26047 26333 D WM-Processor: Work WorkGenerationalId(workSpecId=cc3d638f-8538-457d-a7d8-c56fda1fe35a, generation=0) is already enqueued for processing
+12-03 20:27:45.821  1440  4284 I ActivityManager: Process com.samsung.android.rubin.app (pid 25691) has died: cch+15 CEM (101,1182)
+12-03 20:27:45.821   817   817 I Zygote  : Process 25691 exited due to signal 9 (Killed)
+12-03 20:27:45.822 16771 25001 D AdvertisingIdClient: AdvertisingIdClient is bounded
+12-03 20:27:45.825 16771 25001 I AdvertisingIdClient: shouldSendLog 860578417
+12-03 20:27:45.825 16771 25001 I AdvertisingIdClient: GetInfoInternal elapse 43ms
+12-03 20:27:45.826 26047 26335 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=cc3d638f-8538-457d-a7d8-c56fda1fe35a, tags={ com.samsung.android.samsungaccount.samsunganalytics.AnalyticsWorker,REFRESH_SESSION_ID } ]
+12-03 20:27:45.836 26210 26348 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4698)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4867)] [android.net.ConnectivityManager.registerDefaultNetworkCallbackForUid(ConnectivityManager.java:5427)] [android.net.ConnectivityManager.registerDefaultNetworkCallback(ConnectivityManager.java:5395)] [android.net.http.internal.org.chromium.net.ConnectivityManagerWrapper.registerDefaultNetworkCallback(ConnectivityManagerWrapper.java:288)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.register(NetworkChangeNotifierAutoDetect.java:705)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$RegistrationPolicy.register(NetworkChangeNotifierAutoDetect.java:472)] [android.net.http.internal.org.chromium.net.RegistrationPolicyAlwaysRegister.init(RegistrationPolicyAlwaysRegister.java:16)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.<init>(NetworkChangeNotifierAutoDetect.java:627)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityStateInternal(NetworkChangeNotifier.java:223)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityState(NetworkChangeNotifier.java:198)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.initializeOnInitThread(CronetLibraryLoader.java:338)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.lambda$ensureInitialized$0(CronetLibraryLoader.java:184)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)]
+12-03 20:27:45.842 26047 26317 I DIAGMON_SDK[605079][773-399-565755] : Results : Failed, Cause : invalid service id (retired service)
+12-03 20:27:45.842  1440  1502 W IPCThreadState: Sending oneway calls to frozen process.
+12-03 20:27:45.842  1440  1502 W IPCThreadState: Sending oneway calls to frozen process.
+12-03 20:27:45.843 26212 26212 W SoLoader[NativeDeps]: Falling back to custom ELF parsing when loading libbreakpad_cpp_helper.so, this can be slow
+12-03 20:27:45.845  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.samsung.android.game.gamehome/.receiver.NotificationListenerOverR in 13205ms for mem-pressure-event
+12-03 20:27:45.845  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.whatsapp.w4b/com.whatsapp.messageservice.messaging.MessageService in 43205ms for mem-pressure-event
+12-03 20:27:45.845  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 73205ms for mem-pressure-event
+12-03 20:27:45.846  1440  1512 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 103205ms for mem-pressure-event
+12-03 20:27:45.846  1440  1474 D ConnectivityService: requestNetwork for uid/pid:10207/26210 activeRequest: null callbackRequest: 126182 [NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false declaredMethods: AVAIL|LOST|NC|LP
+12-03 20:27:45.846  1440  1515 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10086/pid_25691
+12-03 20:27:45.847  1440  1711 D ConnectivityService:    accepting network in place of null for NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]
+12-03 20:27:45.849  1440  1502 D DisplayManagerService: Drop pending events for gone uid 10086
+12-03 20:27:45.851 26212 26212 D nativeloader: Load /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a/libbreakpad_cpp_helper.so using class loader ns clns-7 (caller=/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk): ok
+12-03 20:27:45.851 26210 26210 I Finsky  : [2] CronetEngine is present. Using Cronet for the networking stack.
+12-03 20:27:45.853 26210 26338 W CacheStorage: cache doesn't exist
+12-03 20:27:45.854 26212 26212 W PreloadsBreakpadWrapper: Enabling java stream
+12-03 20:27:45.856 26210 26338 I Finsky  : [42644] Starting libraries load for 455887869
+12-03 20:27:45.858  1440  1711 D ConnectivityService: Rematched networks [computed 1ms] [applied 9ms] [issued 1]
+12-03 20:27:45.858  1440  1711 D ConnectivityService: NetworkReassignment :
+12-03 20:27:45.858  1440  1711 D ConnectivityService:   126183 : null → 496
+12-03 20:27:45.858 26210 26348 D ConnectivityManager: StackLog: [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4698)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4867)] [android.net.ConnectivityManager.sendRequestForNetwork(ConnectivityManager.java:4873)] [android.net.ConnectivityManager.registerNetworkCallback(ConnectivityManager.java:5288)] [android.net.http.internal.org.chromium.net.ConnectivityManagerWrapper.registerNetworkCallback(ConnectivityManagerWrapper.java:274)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.register(NetworkChangeNotifierAutoDetect.java:731)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect$RegistrationPolicy.register(NetworkChangeNotifierAutoDetect.java:472)] [android.net.http.internal.org.chromium.net.RegistrationPolicyAlwaysRegister.init(RegistrationPolicyAlwaysRegister.java:16)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifierAutoDetect.<init>(NetworkChangeNotifierAutoDetect.java:627)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityStateInternal(NetworkChangeNotifier.java:223)] [android.net.http.internal.org.chromium.net.NetworkChangeNotifier.setAutoDetectConnectivityState(NetworkChangeNotifier.java:198)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.initializeOnInitThread(CronetLibraryLoader.java:338)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader.lambda$ensureInitialized$0(CronetLibraryLoader.java:184)] [android.net.http.internal.org.chromium.net.impl.CronetLibraryLoader$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)]
+12-03 20:27:45.858  1440  1698 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]
+12-03 20:27:45.859  1440  1698 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]
+12-03 20:27:45.859  1440  1698 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]
+12-03 20:27:45.859 26047 26047 D WM-Processor: qz3 cc3d638f-8538-457d-a7d8-c56fda1fe35a executed; reschedule = false
+12-03 20:27:45.859  1440  1698 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126183, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10207 RequestorUid: 10207 RequestorPkg: com.android.vending UnderlyingNetworks: Null] ]
+12-03 20:27:45.859 26047 26047 D WM-SystemJobService: cc3d638f-8538-457d-a7d8-c56fda1fe35a executed on JobScheduler
+12-03 20:27:45.860 26212 26355 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-03 20:27:45.860 26212 26355 W SoLoader: 	existing SO sources: 
+12-03 20:27:45.860 26212 26355 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64 flags = 1]]
+12-03 20:27:45.860 26212 26355 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a]]
+12-03 20:27:45.860 26212 26355 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 2]
+12-03 20:27:45.860 26212 26355 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system_ext/lib64 flags = 2]
+12-03 20:27:45.860 26212 26355 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-03 20:27:45.860 26212 26355 W SoLoader: 	Native lib dir: /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64
+12-03 20:27:45.860 26212 26355 W soloader.recovery.CheckBaseApkExists: Base apk exists: /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk
+12-03 20:27:45.861 26212 26355 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-03 20:27:45.861 26212 26355 W SoLoader: 	existing SO sources: 
+12-03 20:27:45.861 26212 26355 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64 flags = 1]]
+12-03 20:27:45.861 26212 26355 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a]]
+12-03 20:27:45.861 26212 26355 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 2]
+12-03 20:27:45.861 26212 26355 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system_ext/lib64 flags = 2]
+12-03 20:27:45.861 26212 26355 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 2]
+12-03 20:27:45.861 26212 26355 W SoLoader: 	Native lib dir: /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64
+12-03 20:27:45.861 26212 26355 E SoLoader: Checking /data/app missing libraries.
+12-03 20:27:45.862 26212 26355 E SoLoader: Successfully recovered from /data/app disk failure.
+12-03 20:27:45.862 26210 26311 I Finsky  : [42641] Subscription detail: DataSubscriptionInfo{groupIdLevel1=FFFFFFFFFFFFFFFFFFFF, serviceProviderName=[Le5R_9_bhZJfEHrrfATl-Ke1Vb1_m7kmDctx_SKXIrw], simCarrierId=2115}
+12-03 20:27:45.863 26212 26355 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-03 20:27:45.863 26212 26355 W SoLoader: 	existing SO sources: 
+12-03 20:27:45.863 26212 26355 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64 flags = 1]]
+12-03 20:27:45.863 26212 26355 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a]]
+12-03 20:27:45.863 26212 26355 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 3]
+12-03 20:27:45.863 26212 26355 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system_ext/lib64 flags = 3]
+12-03 20:27:45.863 26212 26355 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 3]
+12-03 20:27:45.863 26212 26355 W SoLoader: 	Native lib dir: /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64
+12-03 20:27:45.863 26212 26355 E SoLoader: Checking /data/data missing libraries.
+12-03 20:27:45.863 26212 26355 E SoLoader: No libraries missing from unpacking so paths while recovering /data/data failure
+12-03 20:27:45.864 26210 26311 I Finsky  : [42641] playLoggingServerUrl: https://play.googleapis.com/play/log
+12-03 20:27:45.864 26210 26311 I Finsky  : [42641] playLoggingServerTimestampUrl: https://play.googleapis.com/play/log/timestamp
+12-03 20:27:45.864 26212 26355 W SoLoader: Running a recovery step for libacra.so due to com.facebook.soloader.SoLoaderDSONotFoundError: couldn't find DSO to load: libacra.so
+12-03 20:27:45.864 26212 26355 W SoLoader: 	existing SO sources: 
+12-03 20:27:45.864 26212 26355 W SoLoader: 		SoSource 0: ApplicationSoSource[DirectorySoSource[root = /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64 flags = 1]]
+12-03 20:27:45.864 26212 26355 W SoLoader: 		SoSource 1: DirectApkSoSource[root = [/data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/base.apk!/lib/arm64-v8a]]
+12-03 20:27:45.864 26212 26355 W SoLoader: 		SoSource 2: DirectorySoSource[root = /system/lib64 flags = 3]
+12-03 20:27:45.864 26212 26355 W SoLoader: 		SoSource 3: DirectorySoSource[root = /system_ext/lib64 flags = 3]
+12-03 20:27:45.864 26212 26355 W SoLoader: 		SoSource 4: DirectorySoSource[root = /vendor/lib64 flags = 3]
+12-03 20:27:45.864 26212 26355 W SoLoader: 	Native lib dir: /data/app/~~pjgk7Ly6B6vlabZIYZCcKQ==/com.facebook.appmanager-NiIzCBYUGAcvvbB1rOE6-A==/lib/arm64
+12-03 20:27:45.864 26212 26355 W SoLoader: Failed to recover
+12-03 20:27:45.867  1440  1711 D ConnectivityService: Rematched networks [computed 0ms] [applied 1ms] [issued 1]
+12-03 20:27:45.867  1440  1711 D ConnectivityService: NetworkReassignment : no changes
+12-03 20:27:45.874 26047 26332 D WM-GreedyScheduler: Cancelling work ID cc3d638f-8538-457d-a7d8-c56fda1fe35a
+12-03 20:27:45.890 26047 26332 D WM-SystemJobScheduler: Scheduling work ID cc3d638f-8538-457d-a7d8-c56fda1fe35aJob ID 119395
+12-03 20:27:45.900 26210 26210 I Finsky  : [2] onSubscriptionsChanged
+12-03 20:27:45.906 26210 26315 W CacheStorage: cache doesn't exist
+12-03 20:27:45.912 26210 26346 I Finsky  : [42648] ApplicationRestrictions: {}
+12-03 20:27:45.922 26210 26311 E PlayCommon: [42641] Failed to restore PlayMetalog
+12-03 20:27:45.932 16771 21530 I GetConfigSnapshotOp: (REDACTED) Succeeded but not registered: %s
+12-03 20:27:45.935 22226 22242 D PipelineWatcher: onInputBufferReleased: frameIndex not found (1220); ignored
+12-03 20:27:45.938 16771 22871 I GetConfigSnapshotOp: (REDACTED) Succeeded but not registered: %s
+12-03 20:27:45.947 26210 26311 E PlayCommon: [42641] Failed to restore LogsUploadAttempt
+12-03 20:27:45.955  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 6ms
+12-03 20:27:45.958  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 3ms
+12-03 20:27:45.968  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 4ms
+12-03 20:27:45.982  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 6ms
+12-03 20:27:45.992  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 4ms
+12-03 20:27:46.001  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 3ms
+12-03 20:27:46.010  1440  1834 D NetdEventListenerService: DNS Requested by 496, 10207(com.android.vending), SUCCESS, 5ms
+12-03 20:27:46.037  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.facebook.services cmp = com.facebook.oxygen.services.storage.provider.StorageProvider newState = 2 callingPackage = com.facebook.services
+12-03 20:27:46.037 22226 22242 D PipelineWatcher: onInputBufferReleased: frameIndex not found (1221); ignored
+12-03 20:27:46.040  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.facebook.services cmp = com.facebook.oxygen.services.storage.provider.SharedStorageProvider newState = 2 callingPackage = com.facebook.services
+12-03 20:27:46.070  1440  4284 I LocationAccessPolicy: checkLocationPermission - callingUid: 10067, callingPid: 26010, resultForFine: DENIED_HARD
+12-03 20:27:46.071  1440  4284 I LocationAccessPolicy: checkLocationPermission - callingUid: 10067, callingPid: 26010, resultForCoarse: DENIED_HARD
+12-03 20:27:46.143 22226 22242 D PipelineWatcher: onInputBufferReleased: frameIndex not found (1222); ignored
+12-03 20:27:46.155  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.facebook.appmanager cmp = com.facebook.oxygen.appmanager.helium.trampoline.HeliumSandboxedService newState = 2 callingPackage = com.facebook.appmanager
+12-03 20:27:46.157  1440  3125 D PackageManager: setEnabledSetting : userId = 0 packageName = com.android.vending cmp = com.google.android.finsky.activities.DebugActivity newState = 2 callingPackage = com.android.vending
+12-03 20:27:46.163  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.facebook.appmanager cmp = com.facebook.oxygen.appmanager.helium.trampoline.HeliumSandboxedService0 newState = 2 callingPackage = com.facebook.appmanager
+12-03 20:27:46.167  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.android.vending cmp = com.google.android.finsky.hibernation.impl.UnhibernateActivity newState = 1 callingPackage = com.android.vending
+12-03 20:27:46.168 25932 25932 W RefBase : RefBase: Explicit destruction, weak count = 0 (in 0x7afaf7d848). Use sp<> to manage this object.
+12-03 20:27:46.168  1440  4284 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.android.vending userId : 0
+12-03 20:27:46.170  1440  4284 D ApplicationPolicy: getApplicationComponentState : pkg = com.android.vending userId : 0
+12-03 20:27:46.171  1440  3125 D PackageManager: setEnabledSetting : userId = 0 packageName = com.android.vending cmp = com.google.android.finsky.systemupdateactivity.SystemUpdateActivityAlias newState = 1 callingPackage = com.android.vending
+12-03 20:27:46.172  1440  3125 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.android.vending userId : 0
+12-03 20:27:46.173  1440  3125 D ApplicationPolicy: getApplicationComponentState : pkg = com.android.vending userId : 0
+12-03 20:27:46.178  1440  3125 D PackageManager: setEnabledSetting : userId = 0 packageName = com.android.vending cmp = com.google.android.finsky.systemupdateactivity.SystemUpdateActivityV2Alias newState = 2 callingPackage = com.android.vending
+12-03 20:27:46.179  1440  4284 D PackageManager: setEnabledSetting : userId = 0 packageName = com.facebook.appmanager cmp = com.facebook.oxygen.appmanager.helium.trampoline.HeliumSandboxedService1 newState = 2 callingPackage = com.facebook.appmanager
+12-03 20:27:46.180 26210 26337 I Finsky  : [42643] SysUA: Set SystemUpdateActivity alias enabled states: v1=1, v2=2
+12-03 20:27:46.185 25932 25932 D RefBase :   #00 pc 0000000000096c10  /apex/com.android.runtime/lib64/bionic/libc.so (__cxa_finalize+144) (BuildId: b7d4cc6e214395264fee975672a6cae6)
+12-03 20:27:46.185 26210 26338 I Finsky  : [42644] Loaded library for account: [ScO-jzve-0_azzcIF0dU5sqhBBG_I_dRW7fgdHU7MOo]
+12-03 20:27:46.185 25932 25932 D RefBase :   #01 pc 000000000009b5a8  /apex/com.android.runtime/lib64/bionic/libc.so (exit+24) (BuildId: b7d4cc6e214395264fee975672a6cae6)
+12-03 20:27:46.185 25932 25932 D RefBase :   #02 pc 000000000008f7c8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: b7d4cc6e214395264fee975672a6cae6)
+12-03 20:27:46.186 26210 26338 I Finsky  : [42644] Loaded library for account: [9NBQIs0r_PgC6pqxtyR9GmVMXtCDp8oVa1RKh2o9bfw]
+12-03 20:27:46.187 26210 26338 I Finsky  : [42644] Loaded library for account: [gTM1axH7L-cZPrP9Ofk-8pl2CJA8c9IYueGCgLjWm-o]
+12-03 20:27:46.187 26210 26338 I Finsky  : [42644] Loaded library for account: [2XcObd4KjSbpEcIdrO-sAWLRFs9t9ZlNDkkLMyrhOFA]
+12-03 20:27:46.188 26210 26338 I Finsky  : [42644] Loaded library for account: [RdyCZY6cJ2jouDNd_vAalAkVRVOZVDr1CJ0haZMyB5k]
+12-03 20:27:46.188 26210 26338 I Finsky  : [42644] Loaded library for account: [wHlZE-mfgvcQ4v-Q2_YwdItmKZj-ByOkCwRVlVeNFyM]
+12-03 20:27:46.189 26210 26338 I Finsky  : [42644] Loaded library for account: [D4bSz3vr35mBMiuqYdN8il4yp7X7BbTrqAE6bYPozkg]
+12-03 20:27:46.189 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [6fi5JJkag8mXLG7O_t8_5Yi41koJfIxzMZsze9LFi4o] numFlags=2200.
+12-03 20:27:46.189 26210 26338 I Finsky  : [42644] Loaded library for account: [6M5cH3RsrMV6gQO1Svh-YOEKhEpHkxDHD2DmD19QKFk]
+12-03 20:27:46.190 26210 26294 I Finsky  : [42629] VerifyApps: Setup app restrictions monitor
+12-03 20:27:46.191 26210 26338 I Finsky  : [42644] Loaded library for account: [7P7DUuY1KfUoz76F1lG8YUlsg2P3M80Jp5KyUo7PIpM]
+12-03 20:27:46.192 26210 26338 I Finsky  : [42644] Loaded library for account: [rWf5kLAawrlwUPCy7jH_9zuNdlSLskWHrPStKhy_UaQ]
+12-03 20:27:46.193 26210 26294 I Finsky  : [42629] VerifyApps: Device wide unknown source restriction updated
+12-03 20:27:46.194 26210 26338 I Finsky  : [42644] Loaded library for account: [RwS6hbja2aVfBaMJ-3rdDBKSnFjZIhqqrdtG-RbsuBQ]
+12-03 20:27:46.195 26210 26338 I Finsky  : [42644] Finished loading 11 libraries.
+12-03 20:27:46.197 26210 26294 I Finsky  : [42629] VerifyApps: Updating ADI Warn Mode activity enabled state
+12-03 20:27:46.199 26210 26311 I Finsky  : [42641] Set UnhibernateActivity enabled state to 1
+12-03 20:27:46.200 26210 26311 I Finsky  : [42641] VerifyApps: Resolving target for ADI Warn Mode activity
+12-03 20:27:46.218 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [xhNpP4SlcjW31D9wsmHzlH3jhII2Upfr_tIY6k0GYT4] numFlags=2200.
+12-03 20:27:46.220 26210 26311 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+12-03 20:27:46.223 26047 26316 I DataManager: httpResponse : 204
+12-03 20:27:46.224 26047 26316 I DataManager: cacheConfigFile is not exist
+12-03 20:27:46.224 26047 26316 E SamsungAccount: [SettingCustomizationRequester] Programs are null. - It will be set as default
+12-03 20:27:46.231 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [afImV39l1L2d4x5dtmhIcwXwHu4P2VYgJzZWvJC9FBs] numFlags=2200.
+12-03 20:27:46.238 22226 22242 D PipelineWatcher: onInputBufferReleased: frameIndex not found (1223); ignored
+12-03 20:27:46.242 25976 25998 D nativeloader: Configuring clns-13 for other apk . target_sdk_version=37, uses_libraries=ALL, library_path=, permitted_path=/data:/mnt/expand
+12-03 20:27:46.242 25976 25998 D nativeloader: Extending system_exposed_libraries: libaudiomirroring_jni.audiomirroring.samsung.so:libexifa.camera.samsung.so:libjpega.camera.samsung.so:libOpenCv.camera.samsung.so:libC2paDps.camera.samsung.so:libImageScreener.camera.samsung.so:libHpr_RecGAE_cvFeature_v1.0.camera.samsung.so:libHprFace_GAE_api.camera.samsung.so:libHprFace_GAE_jni.camera.samsung.so:libQREngine.camera.samsung.so:libInteractiveSegmentation.camera.samsung.so:libsmart_cropping.camera.samsung.so:libFacePreProcessing.camera.samsung.so:libFacePreProcessing_jni.camera.samsung.so:libhumantracking_util.camera.samsung.so:libsurfaceutil.camera.samsung.so:libsecimaging.camera.samsung.so:libsce_v1.crypto.samsung.so:lib_vnd_client.dk.samsung.so:lib_native_client.dk.samsung.so:lib_nativeJni.dk.samsung.so:lib.engmodejni.samsung.so:libSFEffect.fonteffect.samsung.so:libknox_remotedesktopclient.knox.samsung.so:libheifcapture_jni.media.samsung.so:libjpegsq.media.samsung.so:libslljpeg.media.samsung.so:libsemimagecrop_jni.media.samsung.so:libsimba.media.samsung.so
+12-03 20:27:46.242  9441  9441 I adbd    : adbd service requested 'sync:'
+12-03 20:27:46.244 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [i_LMYda3oDJrTLMo49srWzvd5vtZ-laOTCYbgNy_yfs] numFlags=2200.
+12-03 20:27:46.248 25976 25998 D nativeloader: Load /data/user/10/com.google.android.gms/app_dg_cache/6A92237061178548AFBE58EEE2E20B8F52A34F6A/the.apk!/libdF9E877526B21.so using isolated ns clns-13 (caller=/data/user/10/com.google.android.gms/app_dg_cache/6A92237061178548AFBE58EEE2E20B8F52A34F6A/the.apk): ok
+12-03 20:27:46.255 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [WRq4W7BnZscuDHjJpCgp53EmP-WhcZEcV8bAJAIr--w] numFlags=2200.
+12-03 20:27:46.257  9441  9441 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200''
+12-03 20:27:46.261  1440  1813 D WifiConnectivityMonitor.NetworkStatsAnalyzer: Backhaul result - RSSI:-30, CE:4, PE:3, TI:5, PTI:4, TW:21, PTW:19, Tx:88, Rx:109, TxS:47, RxS:39, RESULT:true, IC:0, ICT:5, WC:0, WCT:5, R:0, RC:0, IE:0, EC:0
+12-03 20:27:46.264 26210 26311 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:7
+12-03 20:27:46.265 26210 26311 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 7
+12-03 20:27:46.267 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [YLTaFduq0e5J885zJbK3O4meVGN7dFhnIcd0tTys1w4] numFlags=2174.
+12-03 20:27:46.277 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [N1UNuB_zHSRosDcdxpbjrDyAuUtp9RLHfC-H-xsNOJ4] numFlags=2200.
+12-03 20:27:46.281 26212 26367 W JobInfo : Job 'com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService#5100' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-03 20:27:46.284  1440  3125 W JobInfo : Job 'com.facebook.appmanager/com.facebook.oxygen.common.jobqueue.JobQueueService#5100' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-03 20:27:46.288 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [k6R3lpL3pHPKhna3edB0gxAp-xy5J56K9a1uzt321wQ] numFlags=2200.
+12-03 20:27:46.300 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [Ek_xK2jQqtI8ldlU0BtG2puPQAGpH8WNw7tLla8aRBg] numFlags=2200.
+12-03 20:27:46.315 26210 26297 I Finsky  : [42632] Finished reading experiment flags from file [oE33ga_5iPdkNw8eoiJKwuYr1Q3ppquDU9AKie5I_a0] numFlags=2200.
+12-03 20:27:46.316 26210 26299 W android.vending: Long monitor contention with owner LightweightExecutor #3 (v85471140) (26297) at apeo aper.d(java.lang.String, cgmn)(PG:142) waiters=0 in apeo aper.d(java.lang.String, cgmn) for 114ms
+12-03 20:27:46.319  1440  2265 W ParceledListSlice: Element #53 is 24412 bytes.
+12-03 20:27:46.320 26210 26295 I Finsky  : [42630] cubesStatesValueStore = [2, 2, 2, 2, 2, 2, 2]
+12-03 20:27:46.320 26210 26294 I Finsky  : [42629] RECEIVER_SINGLE_USER_SETTINGS#logWorkEndAndFinishGoAsync: SUCCESS
+12-03 20:27:46.321  1440  4282 D PackageManager: setEnabledSetting : userId = 0 packageName = com.android.vending cmp = com.google.android.finsky.systemcomponentupdateui.common.SystemComponentUpdateActivity newState = 0 callingPackage = com.android.vending
+12-03 20:27:46.323 26210 26311 W System  : ClassLoader referenced unknown path: 
+12-03 20:27:46.324  1440  4282 D ApplicationPolicy: getApplicationStateEnabled : pkg = com.android.vending userId : 0
+12-03 20:27:46.324  1440  4282 D ApplicationPolicy: getApplicationComponentState : pkg = com.android.vending userId : 0
+12-03 20:27:46.325 26210 26311 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~eHtCZMcCiISUJj-lGREmcA==/com.google.android.gms-njPdsFzDVmX0p_NolYWHBA==/lib/arm64:/data/app/~~eHtCZMcCiISUJj-lGREmcA==/com.google.android.gms-njPdsFzDVmX0p_NolYWHBA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-03 20:27:46.327 26210 26210 I Finsky  : [2] Memory trim requested to level 40
+12-03 20:27:46.327 26210 26315 I Finsky  : [42642] SysCUA: Set {com.android.vending/com.google.android.finsky.systemcomponentupdateui.common.SystemComponentUpdateActivity} enabled state to 0
+12-03 20:27:46.327 26210 26315 I Finsky  : [42642] CronetEngine is present. Using Cronet for the networking stack.
+12-03 20:27:46.327 26210 26210 I Finsky  : [2] Flushing in-memory image cache

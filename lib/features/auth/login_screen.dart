@@ -1,144 +1,417 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/design_system/fusion_ui.dart';
+import '../../models/user_profile.dart';
+import '../../providers/user_provider.dart';
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+enum _AuthMode { signIn, register, reset }
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
+  final _passwordCtrl = TextEditingController();
+  final _confirmPasswordCtrl = TextEditingController();
+  final _otpCtrl = TextEditingController();
+
+  _AuthMode _mode = _AuthMode.register;
+  String _selectedCity = 'Lagos';
+  bool _obscurePassword = true;
+  bool _isSubmitting = false;
+  bool _awaitingVerification = false;
+  bool _resetSent = false;
+
+  static const _cities = [
+    'Lagos',
+    'Abuja (FCT)',
+    'Port Harcourt',
+    'Ibadan',
+    'Kano',
+    'Enugu',
+    'Benin City',
+    'Other',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = context.read<UserProvider>().userProfile;
+    if (existing != null) {
+      _nameCtrl.text = existing.fullName;
+      _emailCtrl.text = existing.email;
+      _phoneCtrl.text = existing.phone;
+      if (_cities.contains(existing.city)) {
+        _selectedCity = existing.city;
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _emailCtrl.dispose();
+    _phoneCtrl.dispose();
+    _passwordCtrl.dispose();
+    _confirmPasswordCtrl.dispose();
+    _otpCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_mode == _AuthMode.reset) {
+      if (!_emailCtrl.text.contains('@')) {
+        FusionSnackbar.show(
+          context,
+          'Enter a valid email address to continue.',
+          isError: true,
+        );
+        return;
+      }
+      setState(() => _resetSent = true);
+      FusionSnackbar.show(
+        context,
+        'Local recovery workflow ready — no remote email server is attached in this build.',
+      );
+      return;
+    }
+
+    if (!_formKey.currentState!.validate()) return;
+
+    if (_mode == _AuthMode.register && !_awaitingVerification) {
+      setState(() => _awaitingVerification = true);
+      return;
+    }
+
+    setState(() => _isSubmitting = true);
+    try {
+      final userProvider = context.read<UserProvider>();
+      final existing = userProvider.userProfile;
+      final fullName = _nameCtrl.text.trim().isNotEmpty
+          ? _nameCtrl.text.trim()
+          : (existing?.fullName.isNotEmpty == true
+                ? existing!.fullName
+                : _emailCtrl.text.split('@').first);
+
+      await userProvider.saveProfile(
+        UserProfile(
+          fullName: fullName,
+          email: _emailCtrl.text.trim(),
+          phone: _phoneCtrl.text.trim(),
+          city: _selectedCity,
+          isVendor: existing?.isVendor ?? false,
+          joinedDate: existing?.joinedDate ?? DateTime.now(),
+        ),
+      );
+
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('is_logged_in', true);
+      final setupComplete = prefs.getBool('hardware_setup_complete') ?? false;
+
+      if (!mounted) return;
+      if (setupComplete) {
+        Navigator.pushNamedAndRemoveUntil(context, '/dashboard', (_) => false);
+      } else {
+        Navigator.pushNamed(context, '/theme-selection');
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.fusionColors;
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A0A),
+      backgroundColor: colors.background,
+      appBar: const FusionAppBar(title: 'Account Access'),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(32.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 60),
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.greenAccent.withOpacity(0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.flash_on, size: 64, color: Colors.greenAccent),
-              ),
-              const SizedBox(height: 32),
-              const Text(
-                'Welcome Back',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 32,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: -0.5,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Sign in to access your dashboard',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 16),
-              ),
-              const SizedBox(height: 48),
-              _buildTextField('Email Address', Icons.email_outlined, false),
-              const SizedBox(height: 24),
-              _buildTextField('Password', Icons.lock_outline, true),
-              const SizedBox(height: 16),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  child: const Text('Forgot Password?', style: TextStyle(color: Colors.greenAccent)),
-                ),
-              ),
-              const SizedBox(height: 32),
-              SizedBox(
-                height: 56,
-                child: ElevatedButton(
-                  onPressed: () async {
-                    // MOCK AUTH SUCCESS
-                    final prefs = await SharedPreferences.getInstance();
-                    final themeSelected = prefs.getBool('theme_selected') ?? false;
-                    final isSetupComplete = prefs.getBool('hardware_setup_complete') ?? false;
-                    
-                    if (!themeSelected) {
-                      Navigator.pushReplacementNamed(context, '/theme-selection');
-                    } else if (isSetupComplete) {
-                      Navigator.pushReplacementNamed(context, '/dashboard');
-                    } else {
-                      Navigator.pushReplacementNamed(context, '/hardware-setup');
-                    }
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent.shade700,
-                    foregroundColor: Colors.black,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          padding: FusionSpacing.screenPadding,
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FusionCard(
+                  backgroundColor: colors.info.withValues(alpha: 0.08),
+                  borderColor: colors.info.withValues(alpha: 0.25),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.shield_outlined, color: colors.info, size: 20),
+                      const SizedBox(width: FusionSpacing.s12),
+                      Expanded(
+                        child: Text(
+                          'Local Device Account: Credentials and household details are stored privately on this device. Cloud authentication sync is planned for a future release.',
+                          style: FusionTypography.caption(colors),
+                        ),
+                      ),
+                    ],
                   ),
-                  child: const Text('Sign In', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                 ),
-              ),
-              const SizedBox(height: 32),
-              Row(
-                children: [
-                  Expanded(child: Divider(color: Colors.white.withOpacity(0.1))),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Text('OR', style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 12)),
+                const SizedBox(height: FusionSpacing.s16),
+                Row(
+                  children: [
+                    _ModeChip(
+                      label: 'Sign Up',
+                      selected: _mode == _AuthMode.register,
+                      onTap: () => setState(() {
+                        _mode = _AuthMode.register;
+                        _awaitingVerification = false;
+                        _resetSent = false;
+                      }),
+                    ),
+                    const SizedBox(width: FusionSpacing.s8),
+                    _ModeChip(
+                      label: 'Sign In',
+                      selected: _mode == _AuthMode.signIn,
+                      onTap: () => setState(() {
+                        _mode = _AuthMode.signIn;
+                        _awaitingVerification = false;
+                        _resetSent = false;
+                      }),
+                    ),
+                    const SizedBox(width: FusionSpacing.s8),
+                    _ModeChip(
+                      label: 'Reset',
+                      selected: _mode == _AuthMode.reset,
+                      onTap: () => setState(() {
+                        _mode = _AuthMode.reset;
+                        _awaitingVerification = false;
+                        _resetSent = false;
+                      }),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: FusionSpacing.s20),
+                if (_awaitingVerification && _mode == _AuthMode.register) ...[
+                  FusionCard(
+                    elevated: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const StatusBadge(
+                          label: 'Local Verification Step',
+                          kind: FusionStatusKind.info,
+                        ),
+                        const SizedBox(height: FusionSpacing.s12),
+                        Text(
+                          'Confirm your household email',
+                          style: FusionTypography.h2(colors),
+                        ),
+                        const SizedBox(height: FusionSpacing.s8),
+                        Text(
+                          'Enter any 6-digit confirmation code to confirm ${_emailCtrl.text.trim()} on this device (prototype verification step).',
+                          style: FusionTypography.bodySecondary(colors),
+                        ),
+                        const SizedBox(height: FusionSpacing.s16),
+                        FusionTextField(
+                          controller: _otpCtrl,
+                          label: '6-digit Confirmation Code',
+                          hint: '123456',
+                          keyboardType: TextInputType.number,
+                          maxLength: 6,
+                          prefixIcon: Icons.verified_user_outlined,
+                          validator: (v) {
+                            if (v == null || v.trim().length < 4) {
+                              return 'Enter at least 4 digits to verify locally';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: FusionSpacing.s16),
+                        FusionPrimaryButton(
+                          label: 'Verify & Continue',
+                          isLoading: _isSubmitting,
+                          onPressed: _submit,
+                        ),
+                        const SizedBox(height: FusionSpacing.s8),
+                        FusionSecondaryButton(
+                          label: 'Edit Details',
+                          onPressed: () =>
+                              setState(() => _awaitingVerification = false),
+                        ),
+                      ],
+                    ),
                   ),
-                  Expanded(child: Divider(color: Colors.white.withOpacity(0.1))),
+                ] else ...[
+                  FusionCard(
+                    elevated: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _mode == _AuthMode.register
+                              ? 'Create your VoltNaira profile'
+                              : (_mode == _AuthMode.signIn
+                                    ? 'Welcome back'
+                                    : 'Reset local access'),
+                          style: FusionTypography.h2(colors),
+                        ),
+                        const SizedBox(height: FusionSpacing.s16),
+                        if (_mode == _AuthMode.register) ...[
+                          FusionTextField(
+                            controller: _nameCtrl,
+                            label: 'Full Name',
+                            hint: 'Adebayo Ogunlesi',
+                            prefixIcon: Icons.person_outline_rounded,
+                            validator: (v) =>
+                                (v == null || v.trim().length < 2)
+                                    ? 'Enter your full name'
+                                    : null,
+                          ),
+                          const SizedBox(height: FusionSpacing.s12),
+                        ],
+                        FusionTextField(
+                          controller: _emailCtrl,
+                          label: 'Email Address',
+                          hint: 'name@example.com',
+                          keyboardType: TextInputType.emailAddress,
+                          prefixIcon: Icons.email_outlined,
+                          validator: (v) =>
+                              (v == null || !v.contains('@'))
+                                  ? 'Enter a valid email'
+                                  : null,
+                        ),
+                        if (_mode != _AuthMode.reset) ...[
+                          const SizedBox(height: FusionSpacing.s12),
+                          if (_mode == _AuthMode.register) ...[
+                            FusionTextField(
+                              controller: _phoneCtrl,
+                              label: 'Phone Number (Optional)',
+                              hint: '+234 800 000 0000',
+                              keyboardType: TextInputType.phone,
+                              prefixIcon: Icons.phone_outlined,
+                            ),
+                            const SizedBox(height: FusionSpacing.s12),
+                            FusionDropdown<String>(
+                              label: 'City / Region',
+                              value: _selectedCity,
+                              items: _cities,
+                              prefixIcon: Icons.location_on_outlined,
+                              onChanged: (v) {
+                                if (v != null) setState(() => _selectedCity = v);
+                              },
+                            ),
+                            const SizedBox(height: FusionSpacing.s12),
+                          ],
+                          FusionTextField(
+                            controller: _passwordCtrl,
+                            label: 'Passcode / Password',
+                            obscureText: _obscurePassword,
+                            prefixIcon: Icons.lock_outline_rounded,
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                _obscurePassword
+                                    ? Icons.visibility_outlined
+                                    : Icons.visibility_off_outlined,
+                              ),
+                              onPressed: () => setState(
+                                () => _obscurePassword = !_obscurePassword,
+                              ),
+                            ),
+                            validator: (v) => (v == null || v.length < 6)
+                                ? 'Minimum 6 characters'
+                                : null,
+                          ),
+                          if (_mode == _AuthMode.register) ...[
+                            const SizedBox(height: FusionSpacing.s12),
+                            FusionTextField(
+                              controller: _confirmPasswordCtrl,
+                              label: 'Confirm Password',
+                              obscureText: _obscurePassword,
+                              prefixIcon: Icons.lock_reset_outlined,
+                              validator: (v) => v != _passwordCtrl.text
+                                  ? 'Passwords do not match'
+                                  : null,
+                            ),
+                          ],
+                        ],
+                        if (_resetSent) ...[
+                          const SizedBox(height: FusionSpacing.s12),
+                          const StatusBadge(
+                            label:
+                                'Local profile remains accessible via Sign In.',
+                            kind: FusionStatusKind.healthy,
+                          ),
+                        ],
+                        const SizedBox(height: FusionSpacing.s20),
+                        FusionPrimaryButton(
+                          label: _mode == _AuthMode.register
+                              ? 'Continue to Verification'
+                              : (_mode == _AuthMode.signIn
+                                    ? 'Sign In'
+                                    : 'Prepare Reset'),
+                          isLoading: _isSubmitting,
+                          onPressed: _submit,
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
-              ),
-              const SizedBox(height: 32),
-              SizedBox(
-                height: 56,
-                child: OutlinedButton.icon(
+                const SizedBox(height: FusionSpacing.s16),
+                FusionSecondaryButton(
+                  label: 'Skip Sign In & Configure System',
                   onPressed: () async {
-                    // MOCK OAUTH SUCCESS
                     final prefs = await SharedPreferences.getInstance();
-                    final themeSelected = prefs.getBool('theme_selected') ?? false;
-                    final isSetupComplete = prefs.getBool('hardware_setup_complete') ?? false;
-                    
-                    if (!themeSelected) {
-                      Navigator.pushReplacementNamed(context, '/theme-selection');
-                    } else if (isSetupComplete) {
-                      Navigator.pushReplacementNamed(context, '/dashboard');
-                    } else {
-                      Navigator.pushReplacementNamed(context, '/hardware-setup');
-                    }
+                    await prefs.setBool('is_logged_in', true);
+                    if (!context.mounted) return;
+                    Navigator.pushNamed(context, '/theme-selection');
                   },
-                  icon: const Icon(Icons.g_mobiledata, size: 32, color: Colors.white),
-                  label: const Text('Continue with Google', style: TextStyle(color: Colors.white, fontSize: 16)),
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(color: Colors.white.withOpacity(0.2)),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _buildTextField(String label, IconData icon, bool obscureText) {
-    return TextField(
-      obscureText: obscureText,
-      style: const TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        labelText: label,
-        labelStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
-        prefixIcon: Icon(icon, color: Colors.white.withOpacity(0.5)),
-        filled: true,
-        fillColor: const Color(0xFF141414),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide.none,
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: Colors.greenAccent, width: 2),
+class _ModeChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _ModeChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.fusionColors;
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: FusionRadius.pillBorder,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? colors.primary : colors.surface,
+            borderRadius: FusionRadius.pillBorder,
+            border: Border.all(
+              color: selected ? colors.primary : colors.border,
+            ),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            label,
+            style: FusionTypography.label(colors).copyWith(
+              color: selected ? colors.onPrimary : colors.textSecondary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );

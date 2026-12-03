@@ -1,0 +1,26 @@
+12-03 20:50:32.482 31127  6704 I fopc    : (REDACTED) HDM. Ignoring irrelevant audio permission changes for package %s
+12-03 20:50:32.519  1180  1180 I thermal_repeater: socket -1
+12-03 20:50:35.541  1440  1711 D InetDiagMessage: Destroyed 5 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-03 20:50:35.541  1440  1711 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-03 20:50:35.541  1440  1711 D InetDiagMessage: Destroyed live tcp sockets for uids={10263} in 6ms
+12-03 20:50:35.542  1440  1711 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-03 20:50:35.543  1440  1711 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-03 20:50:35.543  1440  1711 D InetDiagMessage: Destroyed live tcp sockets for uids={20263} in 2ms
+12-03 20:50:35.835  1205  1205 V thermal_src: TA_DAEMON_CMD_GET_TPCB:ERROR ret=-1
+12-03 20:50:35.835  1205  1205 E thermal_src: get_tpcb_from_kernel:error -1. retry...
+12-03 20:50:35.835  1205  1205 V thermal_src: TA_DAEMON_CMD_SET_TTJ:ERROR ret=-1
+12-03 20:50:35.835  1205  1205 E thermal_src: set_ttj_to_kernel 2:error -1
+12-03 20:50:35.835  1205  1205 V thermal_src: TA_DAEMON_CMD_GET_TPCB:ERROR ret=-1
+12-03 20:50:35.835  1205  1205 E thermal_src: get_tpcb_from_kernel:error -1. retry...
+12-03 20:50:35.835  1205  1205 V thermal_src: TA_DAEMON_CMD_SET_TTJ:ERROR ret=-1
+12-03 20:50:35.835  1205  1205 E thermal_src: set_ttj_to_kernel 2:error -1
+12-03 20:50:37.519  1180  1180 I thermal_repeater: socket -1
+12-03 20:50:38.074   816  7607 E Netd    : To use pid in case SEC_PRODUCT_FEATURE_KNOX_SUPPORT_NPA is false, to remove build error (unused variable)
+12-03 20:50:38.160  7587  7587 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-03 20:50:38.379  1440  1440 D AS.AudioService: Accessibility volume enabled = false
+12-03 20:50:39.927  1205  1205 V thermal_src: TA_DAEMON_CMD_GET_TPCB:ERROR ret=-1
+12-03 20:50:39.927  1205  1205 E thermal_src: get_tpcb_from_kernel:error -1. retry...
+12-03 20:50:39.927  1205  1205 V thermal_src: TA_DAEMON_CMD_GET_TPCB:ERROR ret=-1
+12-03 20:50:39.927  1205  1205 E thermal_src: get_tpcb_from_kernel:error -1. retry...
+12-03 20:50:39.927  1205  1205 V thermal_src: TA_DAEMON_CMD_SET_TTJ:ERROR ret=-1
+12-03 20:50:39.927  1205  1205 E thermal_src: set_ttj_to_kernel 2:error -1

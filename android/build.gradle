@@ -10,6 +10,15 @@ subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 subprojects {
+    project.plugins.withId("com.android.library") {
+        project.androidComponents {
+            finalizeDsl { extension ->
+                if (extension.compileSdk == null || extension.compileSdk < 34) {
+                    extension.compileSdk = 34
+                }
+            }
+        }
+    }
     project.evaluationDependsOn(":app")
 }
 
